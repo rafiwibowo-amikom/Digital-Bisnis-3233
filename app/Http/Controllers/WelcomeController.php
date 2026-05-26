@@ -1,0 +1,25 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Event;
+use App\Models\Partner;
+use App\Models\Category;
+
+class WelcomeController extends Controller
+{
+    public function index()
+    {
+        $events = Event::with('category')->latest()->get();
+
+        $partners = Partner::latest()->get();
+
+        $categories = Category::latest()->get();
+
+        return view('welcome', compact(
+            'events',
+            'partners',
+            'categories'
+        ));
+    }
+}
